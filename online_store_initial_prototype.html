@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه آنلاین | پیش‌نمایش اولیه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#214d3d;--green2:#326b53;--gold:#c9a76b;--cream:#f7f5ef;--ink:#202a24;--muted:#758078;--line:#e7e8e1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Vazirmatn",sans-serif;line-height:1.8}
+button,input{font:inherit}button{cursor:pointer}.top{background:var(--green);color:white;text-align:center;padding:7px;font-size:12px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:25px}
+.brand{font-size:21px;font-weight:bold;color:var(--green);white-space:nowrap}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:normal}
+nav{display:flex;gap:23px;margin:auto;font-size:13px}nav a{color:var(--ink);text-decoration:none}
+.actions{display:flex;gap:10px;align-items:center}
+.menu-btn{width:42px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center;color:var(--green);font-size:22px;line-height:1}
+.menu-overlay{display:none;position:fixed;inset:0;background:#101b1680;z-index:20;justify-content:flex-start}
+.menu-overlay.show{display:flex}.menu-panel{background:#fff;width:min(320px,86vw);height:100%;padding:22px;box-shadow:15px 0 40px #0002}
+.menu-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.menu-links{display:grid;gap:5px;margin-top:18px}.menu-links a{padding:12px 10px;text-decoration:none;color:var(--ink);border-radius:9px;font-size:14px}.menu-links a:hover{background:#eef2ec;color:var(--green)}
+.category-section{margin:34px 0 42px}.carousel-wrap{position:relative}.category-track{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 14px;scroll-snap-type:x mandatory}.category-track::-webkit-scrollbar{display:none}
+.category-card{flex:0 0 190px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;text-decoration:none;color:inherit;display:block;transition:.2s}.category-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #233d2c12}.category-photo{height:145px;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle,#fff 0,#e9e3d7 72%,#d9d0bf 100%);position:relative}.category-photo.gold-tone{background:radial-gradient(circle,#fff 0,#f1e4c9 72%,#dfc99e 100%)}.category-photo.silver-tone{background:radial-gradient(circle,#fff 0,#e5e8e9 72%,#cbd2d5 100%)}.category-photo.rose-tone{background:radial-gradient(circle,#fff 0,#f0dfda 72%,#dfc2b9 100%)}.category-info{padding:12px 14px;text-align:center}.category-info h3{font-size:13px;margin:2px 0 3px}.category-info small{font-size:10px;color:var(--muted)}.carousel-controls{display:flex;gap:7px}.carousel-controls button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:50%;color:var(--green);font-size:18px}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--green)}
+.cart-count{background:var(--gold);color:#fff;border-radius:50%;padding:0 6px;font-size:11px;margin-right:4px}
+main{max-width:1180px;margin:auto;padding:26px 22px 70px}
+.hero{background:var(--green);color:#fff;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;min-height:345px}
+.hero-copy{padding:48px 45px;align-self:center}.tag{color:#e4c990;font-size:12px;letter-spacing:.5px}
+h1{font-size:36px;line-height:1.6;margin:9px 0 12px}.hero p{color:#d8e5dc;font-size:14px;max-width:480px}
+.primary{background:var(--gold);color:#2c2a22;border:0;border-radius:9px;padding:12px 20px;font-weight:bold}
+.secondary{background:transparent;border:1px solid #ffffff80;color:#fff;border-radius:9px;padding:11px 18px;margin-right:8px}
+.hero-art{background:linear-gradient(145deg,#e9dfc9,#c8d2c4);display:grid;place-items:center;position:relative;min-height:280px}
+.art-circle{width:230px;height:230px;border-radius:50%;background:#f8f3e8;display:grid;place-items:center;font-size:100px;box-shadow:0 25px 60px #1c392c35}
+.art-label{position:absolute;bottom:25px;left:25px;background:#fff;color:var(--green);padding:10px 16px;border-radius:12px;font-size:12px}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 48px}
+.benefit{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;gap:11px;align-items:center;font-size:12px}
+.benefit b{display:block;font-size:13px}.benefit span{font-size:20px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:0 0 18px}.section-title h2{margin:0;font-size:24px;color:var(--green)}.section-title p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid var(--line);background:#fff;border-radius:30px;padding:7px 15px;font-size:12px;color:var(--ink)}.filter.active{background:var(--green);color:#fff;border-color:var(--green)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 25px #233d2c12}
+.photo{height:190px;display:grid;place-items:center;font-size:68px;position:relative}.photo:after{content:"";position:absolute;inset:18px;border:1px solid #ffffff80;border-radius:50%;pointer-events:none}
+.p1{background:linear-gradient(140deg,#dce5d8,#b8c9b8)}.p2{background:linear-gradient(140deg,#eadbc9,#d4b69a)}.p3{background:linear-gradient(140deg,#e5e0cb,#c7bc91)}.p4{background:linear-gradient(140deg,#d9dce3,#b5c1cf)}.p5{background:linear-gradient(140deg,#ead8d9,#d4b4b8)}.p6{background:linear-gradient(140deg,#e1e2d5,#c3c9a8)}.p7{background:linear-gradient(140deg,#d9e3e1,#b0c9c4)}.p8{background:linear-gradient(140deg,#e6d9c8,#c9ad8b)}
+.badge{position:absolute;top:12px;right:12px;background:#fff;border-radius:20px;padding:3px 9px;font-size:10px;color:var(--green)}
+.info{padding:13px}.category{color:var(--muted);font-size:10px}.info h3{font-size:14px;margin:3px 0 8px}.price-row{display:flex;justify-content:space-between;align-items:center;gap:6px}.price{font-weight:bold;color:var(--green);font-size:13px}.add{background:var(--green);color:#fff;border:0;border-radius:8px;padding:7px 11px;font-size:11px}
+.about{margin-top:55px;background:#e9eee7;border-radius:18px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.about h2{color:var(--green);margin:0 0 8px}.about p{font-size:13px;color:#66736a;margin:0}.about-mark{background:#d7e1d5;border-radius:14px;min-height:150px;display:grid;place-items:center;font-size:62px}
+footer{background:#193c30;color:#eaf0eb;padding:30px 22px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;font-size:12px}.foot strong{font-size:18px}
+.overlay{display:none;position:fixed;inset:0;background:#101b16a8;z-index:10;justify-content:flex-end}.overlay.show{display:flex}.drawer{background:#fff;width:min(440px,100%);height:100%;padding:22px;overflow:auto;box-shadow:-15px 0 40px #0002}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.close{border:0;background:#f0f2ed;border-radius:8px;padding:7px 12px}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.cart-emoji{width:60px;height:60px;border-radius:10px;background:#edf1e9;display:grid;place-items:center;font-size:27px}.cart-item strong{font-size:13px}.cart-item small{display:block;color:var(--muted)}.qty{display:flex;gap:9px;align-items:center;margin-right:auto}.qty button{border:1px solid var(--line);background:white;border-radius:6px;width:25px;height:25px}
+.cart-total{display:flex;justify-content:space-between;font-weight:bold;margin:20px 0}.checkout{width:100%;padding:13px}.empty{text-align:center;color:var(--muted);padding:50px 10px}
+.modal-note{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:850px){header nav:not(.menu-links){display:none}.products{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:repeat(2,1fr)}.hero-copy{padding:30px}.hero h1{font-size:28px}}
+@media(max-width:560px){main{padding:15px 13px 45px}.category-card{flex-basis:190px}.category-photo{height:145px}.hero{grid-template-columns:1fr}.hero-copy{padding:28px 23px}.hero-art{min-height:210px}.art-circle{width:150px;height:150px;font-size:70px}.benefits{gap:7px}.benefit{padding:10px}.products{gap:10px}.photo{height:145px;font-size:55px}.info{padding:10px}.add{padding:7px}.about{grid-template-columns:1fr;padding:20px}}
+</style>
+</head>
+<body>
+<div class="top">ارسال سفارش‌ها به سراسر کشور · خرید آسان و مطمئن</div>
+<header><div class="head">
+ <div class="brand">نام فروشگاه<small>ONLINE STORE</small></div>
+ <nav><a href="#home">صفحه اصلی</a><a href="#products">فروشگاه</a><a href="#about">درباره ما</a><a href="#contact">تماس با ما</a></nav>
+ <div class="actions"><button class="menu-btn" aria-label="باز کردن منو" onclick="openMenu()">☰</button><button class="iconbtn" onclick="openCart()">سبد خرید <span class="cart-count" id="count">۰</span></button></div>
+</div></header>
+<main id="home">
+<section class="hero">
+ <div class="hero-copy"><div class="tag">مجموعه منتخب این فصل</div><h1>انتخابی زیبا برای<br>سبک زندگی شما</h1><p>محصولات منتخب با کیفیتی که می‌توانید به آن اعتماد کنید. تجربه‌ای ساده و لذت‌بخش از خرید آنلاین.</p><a class="primary" href="#products" style="display:inline-block;text-decoration:none">مشاهده محصولات</a><button class="secondary" onclick="openCart()">سبد خرید</button></div>
+ <div class="hero-art"><div class="art-circle">🛍️</div><div class="art-label">تازه‌های فروشگاه · ۱۴۰۵</div></div>
+</section>
+<section class="category-section" aria-label="دسته‌بندی محصولات" id="categories">
+ <div class="section-title"><div><h2>دسته‌بندی محصولات</h2><p>دسته موردنظرتان را انتخاب کنید و محصولات را ببینید.</p></div><div class="carousel-controls"><button aria-label="بعدی" onclick="scrollCategories(1)">‹</button><button aria-label="قبلی" onclick="scrollCategories(-1)">›</button></div></div>
+ <div class="carousel-wrap"><div class="category-track" id="categoryTrack">
+  <a class="category-card" href="#products"><div class="category-photo gold-tone">👗</div><div class="category-info"><h3>پوشاک</h3><small>مشاهده محصولات</small></div></a>
+  <a class="category-card" href="#products"><div class="category-photo silver-tone">👜</div><div class="category-info"><h3>کیف و کفش</h3><small>مشاهده محصولات</small></div></a>
+  <a class="category-card" href="#products"><div class="category-photo rose-tone">💍</div><div class="category-info"><h3>اکسسوری</h3><small>مشاهده محصولات</small></div></a>
+  <a class="category-card" href="#products"><div class="category-photo gold-tone">💄</div><div class="category-info"><h3>زیبایی و سلامت</h3><small>مشاهده محصولات</small></div></a>
+  <a class="category-card" href="#products"><div class="category-photo silver-tone">🏠</div><div class="category-info"><h3>خانه و آشپزخانه</h3><small>مشاهده محصولات</small></div></a>
+ </div></div>
+</section>
+<div class="benefits">
+ <div class="benefit"><span>🚚</span><div><b>ارسال سریع</b>تحویل در سراسر کشور</div></div>
+ <div class="benefit"><span>🔒</span><div><b>پرداخت امن</b>خرید با اطمینان</div></div>
+ <div class="benefit"><span>💬</span><div><b>پاسخ‌گویی</b>همراه شما در خرید</div></div>
+ <div class="benefit"><span>↩️</span><div><b>ضمانت اصالت</b>طبق شرایط فروشگاه</div></div>
+</div>
+<section id="products">
+ <div class="section-title"><div><h2>محصولات منتخب</h2><p>محصول موردنظرتان را انتخاب کنید.</p></div><span style="font-size:12px;color:var(--muted)" id="resultCount">۸ محصول</span></div>
+ <div class="filters"><button class="filter active" data-cat="همه">همه محصولات</button><button class="filter" data-cat="دسته اول">دسته اول</button><button class="filter" data-cat="دسته دوم">دسته دوم</button><button class="filter" data-cat="دسته سوم">دسته سوم</button></div>
+ <div class="products" id="productsGrid"></div>
+</section>
+<section class="about" id="about"><div><div class="tag" style="color:var(--green2)">درباره فروشگاه</div><h2>خریدی ساده، تجربه‌ای دلنشین</h2><p>اینجا می‌توانید داستان برند، مزیت محصولات، شیوه ارسال و راه‌های ارتباط با مجموعه را معرفی کنید. متن این بخش در نسخه نهایی با اطلاعات واقعی کسب‌وکار جایگزین می‌شود.</p></div><div class="about-mark">🌿</div></section>
+</main>
+<footer id="contact"><div class="foot"><div><strong>نام فروشگاه</strong><div>همراه شما در یک خرید بهتر</div></div><div>پشتیبانی: ۰۹۱۲۱۲۳۴۵۶۷<br>ایمیل: info@example.com</div><div>© تمامی حقوق برای فروشگاه محفوظ است.</div></div></footer>
+<div class="menu-overlay" id="menuOverlay" onclick="if(event.target===this)closeMenu()"><aside class="menu-panel"><div class="menu-head"><b>منوی فروشگاه</b><button class="close" onclick="closeMenu()">بستن ×</button></div><nav class="menu-links" style="display:grid;margin:0"><a href="#home" onclick="closeMenu()">صفحه اصلی</a><a href="#products" onclick="closeMenu()">فروشگاه و محصولات</a><a href="#categories" onclick="closeMenu()">دسته‌بندی محصولات</a><a href="#about" onclick="closeMenu()">درباره ما</a><a href="#contact" onclick="closeMenu()">تماس با ما</a></nav></aside></div>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><b>سبد خرید شما</b><button class="close" onclick="closeCart()">بستن ×</button></div><div id="cartItems"></div><div id="cartBottom"></div><p class="modal-note">این نسخه نمایشی است؛ درگاه پرداخت و ثبت واقعی سفارش هنوز متصل نشده‌اند.</p></aside></div>
+<script>
+const products=[
+{id:1,name:"محصول نمونه شماره یک",cat:"دسته اول",price:1250000,emoji:"👜",bg:"p1",badge:"پرفروش"},
+{id:2,name:"محصول نمونه شماره دو",cat:"دسته دوم",price:890000,emoji:"⌚",bg:"p2",badge:"جدید"},
+{id:3,name:"محصول نمونه شماره سه",cat:"دسته سوم",price:650000,emoji:"🎁",bg:"p3",badge:""},
+{id:4,name:"محصول نمونه شماره چهار",cat:"دسته اول",price:2400000,emoji:"👟",bg:"p4",badge:"ویژه"},
+{id:5,name:"محصول نمونه شماره پنج",cat:"دسته دوم",price:970000,emoji:"🧴",bg:"p5",badge:""},
+{id:6,name:"محصول نمونه شماره شش",cat:"دسته سوم",price:540000,emoji:"🌿",bg:"p6",badge:"جدید"},
+{id:7,name:"محصول نمونه شماره هفت",cat:"دسته اول",price:1780000,emoji:"🎒",bg:"p7",badge:""},
+{id:8,name:"محصول نمونه شماره هشت",cat:"دسته دوم",price:1120000,emoji:"🕶️",bg:"p8",badge:""}
+];
+let cart={};let active="همه";
+const toman=n=>n.toLocaleString("fa-IR")+" تومان";
+function renderProducts(){let list=products.filter(p=>active==="همه"||p.cat===active);document.getElementById("resultCount").textContent=list.length.toLocaleString("fa-IR")+" محصول";document.getElementById("productsGrid").innerHTML=list.map(p=>`<article class="product"><div class="photo ${p.bg}">${p.badge?`<span class="badge">${p.badge}</span>`:""}${p.emoji}</div><div class="info"><div class="category">${p.cat}</div><h3>${p.name}</h3><div class="price-row"><span class="price">${toman(p.price)}</span><button class="add" onclick="addToCart(${p.id})">افزودن +</button></div></div></article>`).join("")}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.cat;renderProducts()}));
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCount();openCart()}
+function updateCount(){document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0).toLocaleString("fa-IR")}
+function openMenu(){document.getElementById("menuOverlay").classList.add("show")}
+function closeMenu(){document.getElementById("menuOverlay").classList.remove("show")}
+function scrollCategories(direction){document.getElementById("categoryTrack").scrollBy({left:direction*220,behavior:"smooth"})}
+function openCart(){document.getElementById("cartOverlay").classList.add("show");renderCart()}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];updateCount();renderCart()}
+function renderCart(){let ids=Object.keys(cart);let box=document.getElementById("cartItems"),bottom=document.getElementById("cartBottom");if(!ids.length){box.innerHTML='<div class="empty">سبد خرید شما خالی است 🛍️<br><small>از محصولات فروشگاه دیدن کنید.</small></div>';bottom.innerHTML="";return}
+box.innerHTML=ids.map(id=>{let p=products.find(x=>x.id==id);return `<div class="cart-item"><div class="cart-emoji">${p.emoji}</div><div><strong>${p.name}</strong><small>${toman(p.price)}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${cart[id].toLocaleString("fa-IR")}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join("");
+let total=ids.reduce((s,id)=>s+products.find(p=>p.id==id).price*cart[id],0);
+bottom.innerHTML=`<div class="cart-total"><span>جمع سفارش</span><span>${toman(total)}</span></div><button class="primary checkout" onclick="alert('در نسخه نهایی این مرحله به فرم نشانی و درگاه پرداخت متصل می‌شود.')">ادامه و ثبت سفارش</button>`}
+renderProducts();updateCount();
+</script>
+</body></html>
